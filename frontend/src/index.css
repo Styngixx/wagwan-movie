@@ -620,3 +620,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
 .search-box input { transition: box-shadow .2s, border-color .2s; } .search-box input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(225,29,72,.25); }
 
 .ep-badge { backdrop-filter: blur(6px); }
+
+.theme-toggle { transition: transform .3s; } .theme-toggle:hover { transform: rotate(25deg) scale(1.1); }
