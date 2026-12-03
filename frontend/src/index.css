@@ -8,6 +8,7 @@
     --text-muted: #64748b;
     --card-bg: #ffffff;
     --accent-blue: #e11d48;
+    --accent-hover: #f43f5e;
     --badge-bg: #f59e0b;
     --sidebar-bg: #f8fafc;
     --hero-overlay: linear-gradient(to right, rgba(248,250,252,1) 10%, rgba(248,250,252,0.5) 60%);
@@ -190,7 +191,8 @@ a { text-decoration: none; color: inherit; }
 
 .btn-blue-register:hover { 
     background: var(--accent-hover);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.45);
 }
 
 .theme-toggle { cursor: pointer; font-size: 20px; }
@@ -357,7 +359,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .card-ep:hover { 
-    transform: translateY(-6px); 
+    transform: translateY(-8px); 
     border-color: var(--accent-blue);
     box-shadow: 0 12px 24px rgba(225, 29, 72, 0.25); 
 }
