@@ -1,4 +1,4 @@
-name: CI & Docker Verification - Wawa Movie
+name: CI & Docker Verification - Wagwan Movie
 
 on:
   push:

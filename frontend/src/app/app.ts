@@ -1,36 +1,50 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { Router, NavigationEnd, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { CourseService } from './services/course.service';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterOutlet, RouterLink, RouterLinkActive],
-  templateUrl: './app.html'
+  templateUrl: './app.html',
+  styleUrl: './app.scss'
 })
 export class App {
   courseService = inject(CourseService);
   private router = inject(Router);
+  private http = inject(HttpClient);
 
   mobileOpen = signal(false);
   authModalOpen = signal(false);
   authMode = signal<'login' | 'register'>('login');
   authError = signal('');
+  authLoading = signal(false);
   searchQuery = signal('');
   isAdminRoute = signal(false);
 
   authUsuario = '';
+  authEmail = '';
   authPassword = '';
 
   constructor() {
     this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.isAdminRoute.set(event.urlAfterRedirects.startsWith('/admin'));
+        this.mobileOpen.set(false);
       });
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.authModalOpen()) {
+      this.closeAuth();
+    }
   }
 
   searchResults = computed(() => {
@@ -47,18 +61,85 @@ export class App {
     this.authModalOpen.set(true);
   }
 
-  submitAuth(): void {
-    if (!this.authUsuario.trim() || !this.authPassword.trim()) return;
+  closeAuth(): void {
+    this.authModalOpen.set(false);
     this.authError.set('');
-    this.courseService.loginOrRegister(this.authMode(), this.authUsuario, this.authPassword).subscribe({
-      next: () => {
-        this.authModalOpen.set(false);
-        this.authUsuario = '';
-        this.authPassword = '';
-      },
-      error: (err) => {
-        this.authError.set(err?.error?.message || err?.error?.error || 'Credenciales incorrectas.');
+  }
+
+  submitAuth(): void {
+    if (this.authLoading()) return;
+    this.authError.set('');
+
+    const usuario = this.authUsuario.trim();
+    const email = this.authEmail.trim();
+    const password = this.authPassword.trim();
+    const apiBase = `${environment.apiUrl.replace(/\/$/, '')}/auth`;
+
+    if (this.authMode() === 'register') {
+      if (!usuario || !email || !password) {
+        this.authError.set('Completa tu usuario, correo electrónico y contraseña.');
+        return;
       }
-    });
+
+      this.authLoading.set(true);
+      this.http.post<any>(`${apiBase}/register`, {
+        nombre_usr: usuario,
+        email,
+        password: this.authPassword
+      }).subscribe({
+        next: (res) => this.finalizarAutenticacion(res),
+        error: (err) => {
+          this.authLoading.set(false);
+          this.authError.set(err?.error?.error || err?.error?.message || 'No se pudo crear la cuenta.');
+        }
+      });
+    } else {
+      if (!usuario || !password) {
+        this.authError.set('Ingresa tu usuario o correo y tu contraseña.');
+        return;
+      }
+
+      this.authLoading.set(true);
+      this.http.post<any>(`${apiBase}/login`, {
+        identificador: usuario,
+        password: this.authPassword
+      }).subscribe({
+        next: (res) => this.finalizarAutenticacion(res),
+        error: (err) => {
+          this.authLoading.set(false);
+          this.authError.set(err?.error?.error || err?.error?.message || 'Usuario o contraseña incorrectos.');
+        }
+      });
+    }
+  }
+
+  private finalizarAutenticacion(res: any): void {
+    this.authLoading.set(false);
+
+    if (!res?.user) {
+      this.authError.set('Respuesta inválida del servidor.');
+      return;
+    }
+
+    const userData = {
+      ...res.user,
+      usuario: res.user.nombre_usr || res.user.usuario
+    };
+
+    if (res.token) {
+      localStorage.setItem('wagwan_token', res.token);
+    }
+    localStorage.setItem('wagwan_user', JSON.stringify(userData));
+    localStorage.setItem('currentUser', JSON.stringify(userData));
+
+    const currentUserSignal = this.courseService.currentUser as any;
+    if (typeof currentUserSignal?.set === 'function') {
+      currentUserSignal.set(userData);
+    }
+
+    this.authModalOpen.set(false);
+    this.authUsuario = '';
+    this.authEmail = '';
+    this.authPassword = '';
   }
 }
