@@ -576,3 +576,8 @@ a:focus-visible {
 .card-ep:hover .ep-img {
     transform: scale(1.03);
 }
+/* --- Evitar arrastre accidental de imágenes --- */
+img {
+    user-select: none;
+    -webkit-user-drag: none;
+}
