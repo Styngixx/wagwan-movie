@@ -624,3 +624,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
 .theme-toggle { transition: transform .3s; } .theme-toggle:hover { transform: rotate(25deg) scale(1.1); }
 
 .card-ep h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.top-info h4 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
