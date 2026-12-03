@@ -359,7 +359,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .card-ep:hover { 
-    transform: translateY(-6px); 
+    transform: translateY(-8px); 
     border-color: var(--accent-blue);
     box-shadow: 0 12px 24px rgba(225, 29, 72, 0.25); 
 }
