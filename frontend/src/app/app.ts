@@ -30,6 +30,7 @@ export class App {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.isAdminRoute.set(event.urlAfterRedirects.startsWith('/admin'));
+        this.mobileOpen.set(false);
       });
   }
 
