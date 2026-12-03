@@ -587,3 +587,9 @@ button,
 .movie-filter {
     cursor: pointer;
 }
+
+/* --- Ajuste de textos en tarjetas --- */
+.card-ep h3,
+.card-ep h4 {
+    line-height: 1.35;
+}
