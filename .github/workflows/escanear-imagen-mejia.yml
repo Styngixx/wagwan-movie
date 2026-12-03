@@ -15,7 +15,7 @@ on:
       - "package-lock.json"
       - ".github/workflows/escanear-imagen.yml"
   schedule:
-    - cron: "15 9 * * 1"
+    - cron: "0 3 * * *"
 
 permissions:
   contents: read
