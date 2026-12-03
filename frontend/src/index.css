@@ -548,3 +548,10 @@ a { text-decoration: none; color: inherit; }
 ::-webkit-scrollbar-thumb:hover {
     background: var(--accent-blue);
 }
+
+/* --- Accesibilidad y focus --- */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
