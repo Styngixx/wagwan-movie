@@ -1,26 +1,16 @@
-/* --- Diseño Responsive --- */
+/* --- Diseño Responsive para móviles y pantallas angostas --- */
 @media (max-width: 768px) {
-    header, nav {
-      flex-direction: column;
-      gap: 12px;
-      padding: 12px 16px;
-      text-align: center;
-    }
-  
-    input[type="search"], input[type="text"] {
-      width: 100%;
-      max-width: 100%;
-    }
-  
-    main, .container, .cursos-grid {
+    .layout-container {
       grid-template-columns: 1fr !important;
-      flex-direction: column;
-      padding: 12px;
+      padding: 15px !important;
     }
   
-    footer {
-      flex-direction: column;
-      gap: 8px;
-      text-align: center;
+    .grid-episodios {
+      grid-template-columns: 1fr !important;
+      gap: 16px !important;
+    }
+  
+    .ep-img {
+      height: 200px !important;
     }
   }
