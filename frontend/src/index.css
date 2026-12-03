@@ -191,7 +191,8 @@ a { text-decoration: none; color: inherit; }
 
 .btn-blue-register:hover { 
     background: var(--accent-hover);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.45);
 }
 
 .theme-toggle { cursor: pointer; font-size: 20px; }
