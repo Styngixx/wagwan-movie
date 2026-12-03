@@ -581,3 +581,9 @@ img {
     user-select: none;
     -webkit-user-drag: none;
 }
+/* --- Cursor interactivo --- */
+button,
+.card-ep,
+.movie-filter {
+    cursor: pointer;
+}
