@@ -534,3 +534,17 @@ a { text-decoration: none; color: inherit; }
 
     .footer-bottom { flex-direction: column; text-align: center; }
 }
+/* --- Barra de scroll personalizada --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);
+}
