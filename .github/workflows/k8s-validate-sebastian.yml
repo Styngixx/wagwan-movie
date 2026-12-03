@@ -1,0 +1,27 @@
+﻿name: Validar K8s y JSON - Sebastian
+
+on:
+  push:
+    branches: [ "sebastian-mejoras", "main" ]
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar kubeconform
+        run: |
+          curl -sL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: Validar manifiestos de Kubernetes
+        run: kubeconform -strict -summary k8s.yml k8s-deploy.yaml
+
+      - name: Validar JSON de datos
+        run: |
+          for f in public/data/*.json; do
+            jq empty "$f" && echo "OK $f"
+          done

@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, NavigationEnd, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
@@ -30,6 +30,7 @@ export class App {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.isAdminRoute.set(event.urlAfterRedirects.startsWith('/admin'));
+        this.mobileOpen.set(false);
       });
   }
 
@@ -40,6 +41,11 @@ export class App {
       c.titulo.toLowerCase().includes(q) || c.genero.toLowerCase().includes(q)
     );
   });
+
+  @HostListener('document:keydown.escape')
+  closeAuth(): void {
+    this.authModalOpen.set(false);
+  }
 
   openAuth(mode: 'login' | 'register'): void {
     this.authMode.set(mode);
