@@ -632,3 +632,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
 .hero-content h1 { text-shadow: 0 2px 12px rgba(0,0,0,.5); }
 
 .footer-brand { letter-spacing: .5px; }
+
+.btn-text-login { transition: color .2s; } .btn-text-login:hover { color: var(--accent-blue); }
