@@ -1,0 +1,41 @@
+name: Escanear imagen Docker
+
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/escanear-imagen.yml"
+  push:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/escanear-imagen.yml"
+  schedule:
+    - cron: "15 9 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  escanear:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir imagen
+        run: docker build -t wagwan-movie:ci .
+
+      - name: Buscar vulnerabilidades altas o críticas
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: wagwan-movie:ci
+          format: table
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
