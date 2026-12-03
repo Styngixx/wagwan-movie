@@ -1,0 +1,29 @@
+name: CI David - Compilar Frontend Angular
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  compilar-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar dependencias del frontend
+        working-directory: frontend
+        run: npm install
+
+      - name: Compilar Angular
+        working-directory: frontend
+        run: npm run build

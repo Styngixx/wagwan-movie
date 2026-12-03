@@ -1,0 +1,16 @@
+/* --- Diseño Responsive para móviles y pantallas angostas --- */
+@media (max-width: 768px) {
+    .layout-container {
+      grid-template-columns: 1fr !important;
+      padding: 15px !important;
+    }
+  
+    .grid-episodios {
+      grid-template-columns: 1fr !important;
+      gap: 16px !important;
+    }
+  
+    .ep-img {
+      height: 200px !important;
+    }
+  }
