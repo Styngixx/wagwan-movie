@@ -610,3 +610,5 @@ button,
 html { scroll-behavior: smooth; }
 
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; }
+
+::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 8px; } ::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
