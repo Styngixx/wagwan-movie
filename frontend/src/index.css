@@ -614,3 +614,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
 ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 8px; } ::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
 
 ::selection { background: var(--accent-blue); color: #fff; }
+
+.logo .play-icon { display: inline-block; transition: transform .25s; } .logo:hover .play-icon { transform: scale(1.2) rotate(-8deg); }
