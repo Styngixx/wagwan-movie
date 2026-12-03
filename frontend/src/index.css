@@ -616,3 +616,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
 ::selection { background: var(--accent-blue); color: #fff; }
 
 .logo .play-icon { display: inline-block; transition: transform .25s; } .logo:hover .play-icon { transform: scale(1.2) rotate(-8deg); }
+
+.search-box input { transition: box-shadow .2s, border-color .2s; } .search-box input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(225,29,72,.25); }
