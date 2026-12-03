@@ -66,7 +66,7 @@
         <button class="btn-blue-register" (click)="openAuth('register')">Registro</button>
       </ng-template>
 
-      <div class="theme-toggle" role="button" tabindex="0" aria-label="Cambiar tema" (click)="courseService.toggleTheme()" (keydown.enter)="courseService.toggleTheme()" title="Cambiar Tema"></div>
+      <div class="theme-toggle" (click)="courseService.toggleTheme()" title="Cambiar Tema">
         {{ courseService.isDarkMode() ? '☀️' : '🌙' }}
       </div>
     </div>
