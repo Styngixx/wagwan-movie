@@ -568,3 +568,11 @@ a:focus-visible {
 .movie-filter:active {
     transform: scale(0.96);
 }
+
+/* --- Zoom sutil en imagen al pasar el mouse --- */
+.ep-img {
+    transition: transform 0.3s ease;
+}
+.card-ep:hover .ep-img {
+    transform: scale(1.03);
+}
