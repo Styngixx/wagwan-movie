@@ -593,3 +593,11 @@ button,
 .card-ep h4 {
     line-height: 1.35;
 }
+
+/* --- Transición en enlaces de navegación --- */
+.nav-links a {
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.nav-links a:hover {
+    transform: translateY(-1px);
+}
