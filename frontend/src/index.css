@@ -601,3 +601,9 @@ button,
 .nav-links a:hover {
     transform: translateY(-1px);
 }
+
+/* --- Focus en caja de búsqueda --- */
+.search-box:focus-within {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
+}
