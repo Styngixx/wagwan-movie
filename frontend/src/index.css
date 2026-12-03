@@ -555,3 +555,9 @@ a:focus-visible {
     outline: 2px solid var(--accent-blue);
     outline-offset: 2px;
 }
+
+/* --- Selección de texto personalizada --- */
+::selection {
+    background: var(--accent-blue);
+    color: #ffffff;
+}
