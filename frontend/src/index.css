@@ -607,3 +607,4 @@ button,
     border-color: var(--accent-blue);
     box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
 }
+html { scroll-behavior: smooth; }
