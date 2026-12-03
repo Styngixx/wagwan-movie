@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, inject, signal, computed, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { CourseService } from '../../services/course.service';
+import { CourseService, CourseItem } from '../../services/course.service';
 
 @Component({
   selector: 'app-home',
@@ -45,7 +45,7 @@ import { CourseService } from '../../services/course.service';
           </div>
 
           <div class="grid-episodios" id="movies-container">
-            <article class="card-ep" *ngFor="let course of filteredCourses()">
+            <article class="card-ep" *ngFor="let course of filteredCourses(); trackBy: trackById">
               <a [routerLink]="['/detalle', course.id]">
                 <div class="ep-img" [style.backgroundImage]="'url(' + course.imagen + ')'">
                   <span class="ep-badge">★ {{ course.ranking }}/10</span>
@@ -58,7 +58,7 @@ import { CourseService } from '../../services/course.service';
                   </h3>
                 </a>
                 <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); margin-top: auto;">
-                  <span>📅 {{ course.anio }} | 📚 {{ course.genero }}</span>
+                  <span>📅 {{ course.anio }} | 📚 {{ course.genero }} | ⏱ {{ course.duracion }} min</span>
                   <button
                     type="button"
                     (click)="courseService.toggleFavorite(course.id)"
@@ -70,6 +70,8 @@ import { CourseService } from '../../services/course.service';
               </div>
             </article>
           </div>
+
+          <p class="catalog-subtitle" *ngIf="filteredCourses().length === 0">No hay cursos en esta categoría.</p>
         </section>
       </main>
 
@@ -130,6 +132,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     if (cat === 'Todas') return list;
     return list.filter(c => c.genero.toLowerCase().includes(cat.toLowerCase()));
   });
+
+  trackById(_: number, c: CourseItem) { return c.id; }
 
   ngOnInit(): void {
     this.courseService.loadCourses().subscribe();
