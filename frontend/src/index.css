@@ -630,3 +630,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-blue); o
 .sidebar-header { letter-spacing: 1px; }
 
 .hero-content h1 { text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+
+.footer-brand { letter-spacing: .5px; }
