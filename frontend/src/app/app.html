@@ -16,6 +16,7 @@
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
     <a routerLink="/" fragment="movies-container">Cursos</a>
     <a routerLink="/favoritos" routerLinkActive="active">Mis Clases Guardadas</a>
+    <a *ngIf="courseService.currentUser()" routerLink="/perfil" routerLinkActive="active">Mi Perfil</a>
   </nav>
 
   <div class="user-actions" [class.mobile-open]="mobileOpen()">
@@ -47,19 +48,19 @@
 
     <div class="auth-buttons-group">
       <ng-container *ngIf="courseService.currentUser() as user; else guestButtons">
+        <a routerLink="/perfil" class="nav-user-badge" title="Abrir mi perfil y avance">
+          <span class="nav-user-avatar">{{ (user.usuario || 'U').charAt(0).toUpperCase() }}</span>
+          {{ user.usuario }}
+        </a>
+
         <a
-          *ngIf="courseService.isAdmin(); else normalUserBadge"
+          *ngIf="courseService.isAdmin()"
           routerLink="/admin"
           class="nav-admin-badge">
-          <span class="online-dot"></span> Panel Admin
+          <span class="online-dot"></span> Admin
         </a>
-        <ng-template #normalUserBadge>
-          <span class="nav-user-badge">
-            <span class="nav-user-avatar">{{ (user.usuario || 'U').charAt(0).toUpperCase() }}</span>
-            {{ user.usuario }}
-          </span>
-        </ng-template>
-        <button type="button" class="btn-text-login" (click)="courseService.logout()">Salir</button>
+
+        <button type="button" class="btn-text-login" (click)="logoutUser()">Salir</button>
       </ng-container>
 
       <ng-template #guestButtons>

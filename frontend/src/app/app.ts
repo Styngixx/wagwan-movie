@@ -1,5 +1,5 @@
-import { Component, inject, signal, computed, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, signal, computed, HostListener, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router, NavigationEnd, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
@@ -18,6 +18,7 @@ export class App {
   courseService = inject(CourseService);
   private router = inject(Router);
   private http = inject(HttpClient);
+  private platformId = inject(PLATFORM_ID);
 
   mobileOpen = signal(false);
   authModalOpen = signal(false);
@@ -32,12 +33,37 @@ export class App {
   authPassword = '';
 
   constructor() {
+    this.restaurarSesionLocal();
+
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.isAdminRoute.set(event.urlAfterRedirects.startsWith('/admin'));
         this.mobileOpen.set(false);
       });
+  }
+
+  private restaurarSesionLocal(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    try {
+      const raw = localStorage.getItem('wagwan_user') || localStorage.getItem('currentUser');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.usuario || parsed.nombre_usr)) {
+          const userData = {
+            ...parsed,
+            usuario: parsed.usuario || parsed.nombre_usr
+          };
+          const currentUserSignal = this.courseService.currentUser as any;
+          if (typeof currentUserSignal?.set === 'function') {
+            currentUserSignal.set(userData);
+          }
+        }
+      }
+    } catch {
+      // Ignorar si localStorage está corrupto
+    }
   }
 
   @HostListener('document:keydown.escape')
@@ -64,6 +90,16 @@ export class App {
   closeAuth(): void {
     this.authModalOpen.set(false);
     this.authError.set('');
+  }
+
+  logoutUser(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('wagwan_token');
+      localStorage.removeItem('wagwan_user');
+      localStorage.removeItem('currentUser');
+    }
+    this.courseService.logout();
+    this.router.navigate(['/']);
   }
 
   submitAuth(): void {
@@ -126,11 +162,13 @@ export class App {
       usuario: res.user.nombre_usr || res.user.usuario
     };
 
-    if (res.token) {
-      localStorage.setItem('wagwan_token', res.token);
+    if (isPlatformBrowser(this.platformId)) {
+      if (res.token) {
+        localStorage.setItem('wagwan_token', res.token);
+      }
+      localStorage.setItem('wagwan_user', JSON.stringify(userData));
+      localStorage.setItem('currentUser', JSON.stringify(userData));
     }
-    localStorage.setItem('wagwan_user', JSON.stringify(userData));
-    localStorage.setItem('currentUser', JSON.stringify(userData));
 
     const currentUserSignal = this.courseService.currentUser as any;
     if (typeof currentUserSignal?.set === 'function') {
